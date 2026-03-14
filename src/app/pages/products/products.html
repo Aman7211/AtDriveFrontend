@@ -1,0 +1,48 @@
+<div class="p-8">
+
+<h1 class="text-3xl font-bold mb-6">
+Products
+</h1>
+
+<button
+routerLink="/add-product"
+class="bg-green-600 text-white px-4 py-2 rounded mb-6">
+Add Product
+</button>
+
+<div class="grid md:grid-cols-3 gap-6">
+
+<div *ngFor="let p of products"
+class="bg-white shadow p-6 rounded">
+
+<h2 class="text-xl font-semibold">
+{{p.name}}
+</h2>
+
+<p>{{p.description}}</p>
+
+<p class="text-blue-600 font-bold">
+₹ {{p.price}}
+</p>
+
+<div class="flex gap-3 mt-4">
+
+<button
+[routerLink]="['/edit-product',p._id]"
+class="bg-yellow-500 text-white px-3 py-1 rounded">
+Edit
+</button>
+
+<button
+(click)="deleteProduct(p._id)"
+class="bg-red-600 text-white px-3 py-1 rounded">
+Delete
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
