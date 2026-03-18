@@ -1,40 +1,85 @@
-<div class="max-w-xl mx-auto p-8">
+<div class="min-h-screen bg-zinc-950 flex items-center justify-center px-4 py-12">
+    <div class="w-full max-w-lg">
 
-<h1 class="text-2xl font-bold mb-6">
+        <button routerLink="/products"
+            class="flex items-center gap-2 text-zinc-500 hover:text-yellow-400 text-sm mb-8 transition-colors duration-200 group">
+            <svg class="w-4 h-4 group-hover:-translate-x-1 transition-transform duration-200" fill="none"
+                stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+            Back to Products
+        </button>
 
-{{id ? 'Edit Product':'Add Product'}}
+        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-8 shadow-2xl shadow-black/40">
 
-</h1>
+            <div class="mb-8">
+                <p class="text-xs uppercase tracking-[0.3em] text-yellow-400 font-semibold mb-1">
+                    {{ id ? 'Modify Entry' : 'New Entry' }}
+                </p>
+                <h1 class="text-3xl font-black tracking-tight text-white">
+                    {{ id ? 'Edit Product' : 'Add Product' }}
+                </h1>
+                <div class="mt-3 h-px bg-gradient-to-r from-yellow-400/40 via-yellow-400/10 to-transparent"></div>
+            </div>
 
-<form (ngSubmit)="submit()" class="space-y-4">
+            <form *ngIf="product" #productForm="ngForm" (ngSubmit)="submit(productForm)" novalidate class="space-y-5">
+                <div>
+                    <label class="block text-xs uppercase tracking-widest text-zinc-500 font-semibold mb-2">
+                        Product Name <span class="text-yellow-400">*</span>
+                    </label>
+                    <input #nameField="ngModel" [(ngModel)]="product.name" name="name" required minlength="2"
+                        [class.border-red-500]="nameField.invalid && (nameField.touched || formSubmitted)"
+                        [class.border-zinc-700]="!(nameField.invalid && (nameField.touched || formSubmitted))"
+                        class="w-full bg-zinc-800 border focus:border-yellow-400 text-white placeholder-zinc-600 rounded-xl px-4 py-3 text-sm outline-none transition-all duration-200 focus:shadow-lg focus:shadow-yellow-400/10" />
+                    <div *ngIf="nameField.invalid && (nameField.touched || formSubmitted)"
+                        class="mt-1.5 text-xs text-red-400 flex items-center gap-1">
+                        <span *ngIf="nameField.errors?.['required']">Product name is required</span>
+                        <span *ngIf="nameField.errors?.['minlength']">Name must be at least 2 characters</span>
+                    </div>
+                </div>
 
-<input
-[(ngModel)]="product.name"
-name="name"
-placeholder="Product Name"
-class="w-full border p-3 rounded"
-/>
+                <div>
+                    <label class="block text-xs uppercase tracking-widest text-zinc-500 font-semibold mb-2">
+                        Price (₹) <span class="text-yellow-400">*</span>
+                    </label>
+                    <div class="relative">
+                        <span
+                            class="absolute left-4 top-1/2 -translate-y-1/2 text-yellow-400 font-bold text-sm select-none">₹</span>
+                        <input #priceField="ngModel" type="number" [(ngModel)]="product.price" name="price" required
+                            min="1" [class.border-red-500]="priceField.invalid && (priceField.touched || formSubmitted)"
+                            [class.border-zinc-700]="!(priceField.invalid && (priceField.touched || formSubmitted))"
+                            class="w-full bg-zinc-800 border focus:border-yellow-400 text-white placeholder-zinc-600 rounded-xl pl-8 pr-4 py-3 text-sm outline-none transition-all duration-200 focus:shadow-lg focus:shadow-yellow-400/10" />
+                    </div>
+                    <div *ngIf="priceField.invalid && (priceField.touched || formSubmitted)"
+                        class="mt-1.5 text-xs text-red-400 flex items-center gap-1">
+                        <span *ngIf="priceField.errors?.['required']">Price is required</span>
+                        <span *ngIf="priceField.errors?.['min']">Price must be at least ₹1</span>
+                    </div>
+                </div>
 
-<input
-type="number"
-[(ngModel)]="product.price"
-name="price"
-placeholder="Price"
-class="w-full border p-3 rounded"
-/>
+                <div>
+                    <label class="block text-xs uppercase tracking-widest text-zinc-500 font-semibold mb-2">
+                        Description
+                    </label>
+                    <textarea #descField="ngModel" [(ngModel)]="product.description" name="description" rows="4"
+                        maxlength="500"
+                        class="w-full bg-zinc-800 border border-zinc-700 focus:border-yellow-400 text-white placeholder-zinc-600 rounded-xl px-4 py-3 text-sm outline-none transition-all duration-200 focus:shadow-lg focus:shadow-yellow-400/10 resize-none leading-relaxed"></textarea>
+                    <p class="text-right text-xs text-zinc-600 mt-1">
+                        {{ product.description.length }}/500</p>
+                </div>
 
-<textarea
-[(ngModel)]="product.description"
-name="description"
-placeholder="Description"
-class="w-full border p-3 rounded">
-</textarea>
+                <div class="flex gap-3 pt-2">
+                    <button type="button" routerLink="/products"
+                        class="flex-1 bg-zinc-800 hover:bg-zinc-700 text-zinc-300 hover:text-white font-semibold px-4 py-3 rounded-xl transition-all duration-200 text-sm uppercase tracking-widest">
+                        Cancel
+                    </button>
+                    <button type="submit" [disabled]="loading"
+                        class="flex-1 flex items-center justify-center gap-2 bg-yellow-400 hover:bg-yellow-300 disabled:opacity-50 disabled:cursor-not-allowed text-zinc-950 font-black px-8 py-3 rounded-xl transition-all duration-200 text-sm uppercase tracking-widest shadow-lg shadow-yellow-400/20 hover:shadow-yellow-300/30 hover:scale-[1.02] active:scale-95">
+                        <span>{{ id ? 'Update Product' : 'Add Product' }}</span>
+                    </button>
+                </div>
 
-<button
-class="bg-blue-600 text-white px-4 py-2 rounded">
-Save
-</button>
-
-</form>
-
+            </form>
+        </div>
+    </div>
 </div>

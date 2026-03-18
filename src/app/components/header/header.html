@@ -9,34 +9,42 @@ Angular CRUD App
 <nav class="flex gap-6 items-center">
 
 <a
-href="/dashboard"
+routerLink="/dashboard"
 routerLinkActive="text-yellow-400"
 class="hover:text-yellow-300">
 Dashboard
 </a>
 
 <a
-href="/products"
+routerLink="/products"
 routerLinkActive="text-yellow-400"
 class="hover:text-yellow-300">
 Products
 </a>
 
 <a
-href="/add-product"
+*ngIf="isLoggedIn"
+routerLink="/orders"
 routerLinkActive="text-yellow-400"
 class="hover:text-yellow-300">
-Add Product
+Orders
 </a>
+
 <button
-(click)="logout()"
+*ngIf="!isLoggedIn"
+routerLink="/login"
 class="bg-blue-500 px-4 py-1 rounded hover:bg-blue-600">
 Login
 </button>
 
+<button
+*ngIf="isLoggedIn"
+(click)="logout()"
+class="bg-red-500 px-4 py-1 rounded hover:bg-red-600">
+Logout
+</button>
 </nav>
 
 </div>
 
 </header>
-

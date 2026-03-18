@@ -1,0 +1,112 @@
+<div class="min-h-screen bg-zinc-950 text-zinc-100 px-6 py-10 ">
+  <div class="max-w-6xl mx-auto">
+
+    <div class="flex items-center justify-between mb-12">
+      <div>
+        <h1 class="text-4xl font-black tracking-tight text-white">Orders</h1>
+      </div>
+
+      <button
+        (click)="resetForm()"
+        class="group flex items-center gap-2 bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold px-5 py-3 rounded-xl transition-all duration-200 text-sm uppercase tracking-widest shadow-lg ">
+        <span class="text-lg">+</span>
+        Add Order
+      </button>
+    </div>
+
+    <div class="flex items-center gap-2 mb-8">
+      <span class="h-px flex-1 bg-zinc-800"></span>
+      <span class="text-xs text-zinc-500 uppercase tracking-widest px-3">
+        {{ orders.length }} orders
+      </span>
+      <span class="h-px flex-1 bg-zinc-800"></span>
+    </div>
+
+    <div *ngIf="orders.length === 0"
+      class="flex flex-col items-center justify-center py-32 text-zinc-600">
+      <p class="text-lg font-semibold text-zinc-400">No orders yet</p>
+    </div>
+
+    <div *ngIf="orders.length > 0" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+      <div
+        *ngFor="let o of orders"
+        class="group relative bg-zinc-900 border border-zinc-800 rounded-2xl p-6 flex flex-col gap-3 transition-all duration-300">
+
+        <div>
+          <h2 class="text-lg font-bold text-white">
+            User ID: {{ o.userId }}
+          </h2>
+
+          <p class="text-sm text-zinc-400 mt-1">
+            Products: {{ o.productIds.join(', ') }}
+          </p>
+        </div>
+
+        <div class="flex items-baseline gap-1 mt-auto">
+          <span class="text-xs text-zinc-500">₹</span>
+          <span class="text-2xl font-black text-yellow-400">
+            {{ o.totalAmount }}
+          </span>
+        </div>
+
+        <div class="flex gap-2 pt-3 border-t border-zinc-800">
+
+          <button
+            (click)="editOrder(o)"
+            class="flex-1 bg-zinc-800 hover:bg-zinc-700 text-xs px-3 py-2 rounded-lg">
+            Edit
+          </button>
+
+          <button
+            (click)="deleteOrder(o._id)"
+            class="flex-1 bg-red-900/70 hover:bg-red-800 text-xs px-3 py-2 rounded-lg">
+            Delete
+          </button>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-10 bg-zinc-900 p-6 rounded-2xl border border-zinc-800">
+
+      <h2 class="text-lg font-bold mb-4">
+        {{ selectedId ? 'Update Order' : 'Create Order' }}
+      </h2>
+
+      <div class="grid md:grid-cols-3 gap-4">
+
+        <input [(ngModel)]="order.userId"
+          placeholder="User ID"
+          class="bg-zinc-800 p-3 rounded-lg outline-none" />
+
+        <input [(ngModel)]="order.productIds"
+          placeholder="Product IDs (1,2,3)"
+          class="bg-zinc-800 p-3 rounded-lg outline-none" />
+
+        <input [(ngModel)]="order.totalAmount"
+          placeholder="Total Amount"
+          class="bg-zinc-800 p-3 rounded-lg outline-none" />
+
+      </div>
+
+      <div class="flex gap-3 mt-5">
+
+        <button *ngIf="!selectedId"
+          (click)="addOrder()"
+          class="bg-yellow-400 text-black px-5 py-2 rounded-lg font-semibold">
+          Create
+        </button>
+
+        <button *ngIf="selectedId"
+          (click)="updateOrder()"
+          class="bg-yellow-500 text-black px-5 py-2 rounded-lg font-semibold">
+          Update
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>

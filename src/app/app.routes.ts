@@ -3,7 +3,8 @@ import { Login } from './pages/login/login'
 import { Register } from './pages/register/register'
 import { Dashboard } from './pages/dashboard/dashboard'
 import { Products } from './pages/products/products'
-import { ProductsForm } from './pages/products-form/products-form'
+import { ProductForm } from './pages/products-form/products-form'
+import { Orders } from './pages/orders/orders';
 
 export const routes: Routes = [
 
@@ -17,8 +18,10 @@ export const routes: Routes = [
 
 {path:'products',component:Products},
 
-{path:'add-product',component:ProductsForm},
+{path:'add-product',component:ProductForm},
 
-{path:'edit-product/:id',component:ProductsForm}
+{path:'edit-product/:id',component:ProductForm},
+
+{path:'orders',component:Orders},
 
 ]

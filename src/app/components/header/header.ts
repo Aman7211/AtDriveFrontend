@@ -1,20 +1,28 @@
-import { Component } from '@angular/core';
-import { Router } from '@angular/router'
+import { Component, OnInit } from '@angular/core';
+import { Router, RouterModule } from '@angular/router';
+import { Auth } from '../../services/auth';  // adjust path
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-header',
-  imports: [],
+  imports: [CommonModule, RouterModule],
   templateUrl: './header.html',
   styleUrl: './header.css',
 })
-export class Header {
+export class Header implements OnInit {
 
-  constructor(private router: Router) {}
+  isLoggedIn = false;
+
+  constructor(private router: Router, private auth: Auth) {}
+
+  ngOnInit() {
+    this.auth.isLoggedIn$.subscribe(status => {
+      this.isLoggedIn = status;
+    });
+  }
 
   logout() {
-    if(localStorage.getItem("token")){
-    localStorage.removeItem("token")
-    }
-    this.router.navigate(['/login'])
+    this.auth.logout();
+    this.router.navigate(['/login']);
   }
 }

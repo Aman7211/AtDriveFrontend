@@ -1,48 +1,73 @@
-<div class="p-8">
+<div class="min-h-screen bg-zinc-950 text-zinc-100 px-6 py-10">
+  <div class="max-w-6xl mx-auto">
 
-<h1 class="text-3xl font-bold mb-6">
-Products
-</h1>
+    <div class="flex items-center justify-between mb-12">
+      <div>
+        <h1 class="text-4xl font-black text-white">Products</h1>
+      </div>
+      <button
+        routerLink="/add-product"
+        class="group flex items-center gap-2 bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold px-5 py-3 rounded-xl text-sm uppercase">
+        <span class="text-lg leading-none">+</span>
+        Add Product
+      </button>
+    </div>
 
-<button
-routerLink="/add-product"
-class="bg-green-600 text-white px-4 py-2 rounded mb-6">
-Add Product
-</button>
+    <div class="flex items-center gap-2 mb-8">
+      <span class="h-px flex-1 bg-zinc-800"></span>
+      <span class="text-xs text-zinc-500 uppercase tracking-widest px-3">
+        {{ loading ? '...' : products.length + ' items' }}
+      </span>
+      <span class="h-px flex-1 bg-zinc-800"></span>
+    </div>
 
-<div class="grid md:grid-cols-3 gap-6">
+    <div *ngIf="!loading && products.length === 0"
+      class="flex flex-col items-center justify-center py-32 text-zinc-600">
+      <p class="text-lg font-semibold text-zinc-400">No products yet</p>
+      <p class="text-sm mt-1">Click <span class="text-yellow-400 font-semibold">+ Add Product</span> to get started</p>
+    </div>
 
-<div *ngFor="let p of products"
-class="bg-white shadow p-6 rounded">
+    <div *ngIf="!loading && products.length > 0" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div
+        *ngFor="let p of products"
+        class="group relative bg-zinc-900 border border-zinc-800 rounded-2xl p-6 flex flex-col gap-3 transition-all duration-300">
 
-<h2 class="text-xl font-semibold">
-{{p.name}}
-</h2>
+        <div class="absolute top-0 left-6 right-6 h-px bg-gradient-to-r from-transparent via-yellow-400/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-full"></div>
 
-<p>{{p.description}}</p>
+        <div>
+          <h2 class="text-lg font-bold text-white leading-tight tracking-tight">{{ p.name }}</h2>
+          <p class="text-sm text-zinc-400 mt-1 line-clamp-2 leading-relaxed">
+            {{ p.description || '—' }}
+          </p>
+        </div>
 
-<p class="text-blue-600 font-bold">
-₹ {{p.price}}
-</p>
+        <div class="flex items-baseline gap-1 mt-auto">
+          <span class="text-xs text-zinc-500 font-medium">₹</span>
+          <span class="text-2xl font-black text-yellow-400 tracking-tight">{{ p.price | number }}</span>
+        </div>
 
-<div class="flex gap-3 mt-4">
+        <div class="flex gap-2 pt-3 border-t border-zinc-800">
+          <button
+            [routerLink]="['/edit-product', p._id]"
+            class="flex-1 flex items-center justify-center gap-2 bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-semibold uppercase tracking-wider px-3 py-2.5 rounded-lg transition-all duration-150 hover:text-white">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+            </svg>
+            Edit
+          </button>
+          <button
+            (click)="deleteProduct(p._id)"
+            class="flex-1 flex items-center justify-center gap-2 bg-red-950/60 hover:bg-red-900/80 text-red-400 hover:text-red-300 text-xs font-semibold uppercase tracking-wider px-3 py-2.5 rounded-lg transition-all duration-150 border border-red-900/40 hover:border-red-700/60">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+            </svg>
+            Delete
+          </button>
+        </div>
+      </div>
+    </div>
 
-<button
-[routerLink]="['/edit-product',p._id]"
-class="bg-yellow-500 text-white px-3 py-1 rounded">
-Edit
-</button>
-
-<button
-(click)="deleteProduct(p._id)"
-class="bg-red-600 text-white px-3 py-1 rounded">
-Delete
-</button>
-
-</div>
-
-</div>
-
-</div>
-
+  </div>
 </div>
