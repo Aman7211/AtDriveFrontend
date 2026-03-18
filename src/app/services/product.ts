@@ -6,7 +6,7 @@ import { Observable } from 'rxjs';
   providedIn: 'root',
 })
 export class Product {
-  api = "http://localhost:5000/api/products"
+  api = "https://atdrivebackend.onrender.com/api/products"
 
   constructor(private http:HttpClient){}
 
@@ -20,7 +20,7 @@ export class Product {
   }
 
 getProductById(id: string) {
-  return this.http.get(`http://localhost:5000/api/products/${id}`, {
+  return this.http.get(`${this.api}/${id}`, {
     headers: {
       'Cache-Control': 'no-cache',
       'Pragma': 'no-cache'

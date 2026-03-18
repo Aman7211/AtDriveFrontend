@@ -6,7 +6,7 @@ import { isPlatformBrowser } from '@angular/common';
   providedIn: 'root',
 })
 export class Order {
-  api = 'http://localhost:5000/api/orders';
+  api = 'https://atdrivebackend.onrender.com/api/orders';
   platformId = inject(PLATFORM_ID);
 
   constructor(private http: HttpClient) {}

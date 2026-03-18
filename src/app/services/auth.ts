@@ -8,7 +8,7 @@ import { isPlatformBrowser } from '@angular/common';
 })
 export class Auth {
 
-  api = "http://localhost:5000/api/auth";
+  api = "https://atdrivebackend.onrender.com/api/auth";
 
   private platformId = inject(PLATFORM_ID);
 
