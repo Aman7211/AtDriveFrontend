@@ -1,59 +1,142 @@
-# AssignmentFrontend
+# 🌐 Frontend – Angular Application
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.2.
+This is the frontend of the project built using **Angular**.
+It connects to a backend API built with **Node.js + Express** and supports authentication, product management, and dashboard features.
 
-## Development server
+---
 
-To start a local development server, run:
+# 📦 Tech Stack
 
-```bash
+* Angular
+* TypeScript
+* RxJS
+* Angular Router
+* HTTP Client
+
+---
+
+# ⚠️ Important Notes (Architecture)
+
+* 🔐 **Authentication (Login/Register)** → Connected with **MySQL (localhost)**
+* 📦 **Products**  → Connected with **MongoDB Atlas** (via backend API)
+* 📦 **Dashboard APIs** → Uses the freesource weather api
+
+👉 Backend handles both databases:
+
+* MongoDB →  Business data (products, orders, etc.)
+* MySQL → Auth
+
+---
+
+# 📁 Project Setup
+
+## 🔹 1. Clone Repository
+
+```bash id="q8n2k3"
+git clone <your-frontend-repo-url>
+cd assignmentFrontend
+```
+
+---
+
+## 🔹 2. Install Dependencies
+
+```bash id="6w0m9f"
+npm install
+```
+
+---
+
+# ▶️ Run the Application
+
+## 🔹 Development Mode
+
+```bash id="r0v8dl"
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+👉 Open:
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```id="8sh1k9"
+http://localhost:4200
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+---
 
-```bash
-ng generate --help
+## 🔹 Production Build
+
+```bash id="t4q2zy"
+npm run build
 ```
 
-## Building
+👉 Output will be generated in:
 
-To build the project run:
-
-```bash
-ng build
+```id="l3v9ke"
+dist/assignmentFrontend
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+---
 
-## Running unit tests
+# 🔐 Authentication Flow
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+1. User registers/logs in via Angular UI
+2. Request goes to backend API
+3. Backend:
 
-```bash
-ng test
+   * Stores user in **MongoDB Atlas**
+   * Generates JWT token
+4. Token is returned and stored in browser (localStorage)
+
+---
+
+# 📡 API Integration
+
+Frontend communicates with backend using:
+
+```ts id="6y5o8n"
+this.http.post(`${environment.apiUrl}/auth/login`, data)
 ```
 
-## Running end-to-end tests
+---
 
-For end-to-end (e2e) testing, run:
+# 🛠️ Scripts
 
-```bash
-ng e2e
+```json id="8i7k3l"
+"scripts": {
+  "start": "ng serve",
+  "build": "ng build"
+}
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+---
 
-## Additional Resources
+# 🚀 Deployment
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## 🔹 Build Command
+
+```bash id="5z1yke"
+npm run build
+```
+
+## 🔹 Output Directory
+
+```id="3h0g7c"
+dist/assignmentFrontend
+```
+
+👉 Deployed the frontend at
+* Vercel
+
+---
+
+---
+
+# 👨‍💻 Author
+
+Aman Kumar
+
+---
+
+# 🎉 Done!
+
+Frontend is now fully configured and ready to run 🚀
